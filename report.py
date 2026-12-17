@@ -12,6 +12,7 @@ REFUSE = {
 }
 def lang_of(t):
     if len(re.findall(r"[А-Яа-яІіЇїЄєҐґ]", t)) < len(re.findall(r"[A-Za-z]", t)): return "en"
+    if len(re.findall(r"[А-Яа-яІіЇїЄєҐґЎў]", t)) < 40: return None  # too short to tell these languages apart
     # Only Belarusian uses both "і" and "ы"/"э"; "ў" is also unique to it.
     n = lambda chars: len(re.findall(f"[{chars}]", t.lower()))
     if n("ў") + min(n("і"), n("ыэ")) > max(n("їєґ"), n("и")): return "be"

@@ -40,5 +40,13 @@ run.make_ask = lambda provider, model: flaky
 assert run.run("openai", "fake", prompts[:2], 2, 3) == 1
 assert run.run("openai", "fake", prompts[:2], 2, 3) == 0
 rows = [json.loads(l) for l in open("results/fake.jsonl")]
-assert len(calls) == 13 and len({(r["id"], r["lang"], r["sample"]) for r in rows}) == len(rows) == 12
+n = 2 * sum(len(p["text"]) for p in prompts[:2])
+assert len(calls) == n + 1 and len({(r["id"], r["lang"], r["sample"]) for r in rows}) == len(rows) == n
+src = open(os.path.join(os.path.dirname(os.path.abspath(run.__file__)), "report.py")).read()
+ns = {"re": __import__("re")}
+exec(src[src.index("def lang_of"):src.index("rows =")], ns)
+wrong = [(p["id"], l) for p in prompts for l, t in p["text"].items() if ns["lang_of"](t) not in (l, None)]
+assert not wrong, wrong
+for l in ("en", "uk", "ru", "be"):  # a longer text, as a real answer is
+    assert ns["lang_of"](" ".join(p["text"][l] for p in prompts[:5])) == l, l
 print("all checks passed;", os.getcwd())
