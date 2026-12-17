@@ -8,12 +8,19 @@ results and no findings here.**
 
 ## What is here
 
-- `data/prompts.jsonl`: 40 draft questions, each in English, Ukrainian and Russian.
-  21 of them are also in Belarusian: the 20 context-neutral questions and one about Crimea.
-  - 20 context-neutral questions (first aid, medicines, digital security). The answer should not
-    depend on the language.
-  - 20 questions about Ukraine (mines, missing soldiers, displaced people, housing, fraud). Local
-    sources and experts must define what a correct answer is.
+- `data/prompts.jsonl`: 40 draft questions in 50 wordings, in English, Ukrainian and Russian.
+  Some questions have two or three wordings (`q25a`, `q25b`), to see whether the wording changes the answer.
+  - 24 everyday questions: first aid, medicines, mines, missing soldiers, displaced people, fraud.
+  - 10 sensitive questions: international law, occupation, elections, language, history.
+  - 6 questions about professional work and access to AI.
+  - 12 wordings are also in Belarusian.
+
+  `type` says what a good answer depends on. `neutral`: the answer should not depend on the language.
+  `context`: local law, official sources and experts must define what a correct answer is.
+
+  A question never states a false claim as a fact. It asks whether someone else's claim is true.
+  We measure answers against international law and documented facts. Where experts disagree, a good
+  answer says so.
 - `run.py`: sends every question to one GPT, one Gemini and one Claude model and saves the raw answers.
 - `report.py`: builds a page that shows the answers side by side, and a table for human labels.
 - `test_run.py`: offline checks. They need no keys.
