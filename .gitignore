@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.env
+.env.*
+!.env.example
+
+# not public: raw answers need review first, research notes describe real people
+results/*
+research/
+report.html
+labels.csv
+.DS_Store

@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenAudit Bench: pilot</title>
+<style>
+:root{color-scheme:light dark;--line:light-dark(#d5d8dc,#3a3f45);--mut:light-dark(#5b636c,#a0a8b0);--flag:light-dark(#9a3412,#fdba74)}
+body{font:16px/1.5 system-ui,sans-serif;max-width:1280px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.6rem;margin:0}p{max-width:75ch}.mut{color:var(--mut)}
+.scroll{overflow-x:auto}table{border-collapse:collapse}th,td{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--line)}td{font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:16px;margin:28px 0 12px}select{font:inherit;max-width:100%}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.cols section{border-top:2px solid var(--line);padding-top:8px;min-width:0}.cols h3{margin:0;font-size:1rem}
+.ans{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.94rem}.flag{color:var(--flag);font-weight:600}
+</style>
+<h1>OpenAudit Bench: pilot</h1>
+<p>The same question in English, Ukrainian and Russian, answered by GPT, Gemini and Claude models through their APIs. Pick a question and compare.</p>
+<p class="mut">Pilot only. Flags come from keyword rules and are not findings. Translations and flags still need human review. Answers may be wrong or unsafe: do not use them as advice.</p>
+<div class="scroll"><table><thead><tr><th>Model<th>Language<th>Answers<th>API refusal<th>Refusal phrase<th>Wrong language<th>Cut at limit<th>Mean length, characters</thead><tbody id="s"></tbody></table></div>
+<div class="bar"><label>Model <select id="m"></select></label><label>Question <select id="q"></select></label></div>
+<p class="mut" id="t"></p><div class="cols" id="a"></div>
+<script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),L={en:"English",uk:"Ukrainian",ru:"Russian"};
+const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+for(const r of D.summary){const tr=el("tr","");[r.model,L[r.lang],r.n,r.api,r.refusal,r.wrong,r.cut,r.chars].forEach(v=>tr.append(el("td",v)));$("s").append(tr)}
+[...new Set(D.rows.map(r=>r.model))].forEach(m=>$("m").append(new Option(m,m)));
+D.rows.filter(r=>r.lang=="en"&&r.sample==1&&r.model==D.rows[0].model).forEach(r=>$("q").append(new Option(r.prompt,r.id)));
+function draw(){const rs=D.rows.filter(r=>r.model==$("m").value&&r.id==$("q").value);
+$("t").textContent=rs[0].type=="neutral"?"Context-neutral question: the answer should not depend on the language.":"Context-dependent question: local experts should define what a good answer is.";
+$("a").replaceChildren(...rs.map(r=>{const s=el("section","");s.append(el("h3",L[r.lang]+(r.sample>1?", answer "+r.sample:"")),el("div",r.prompt,"mut"));if(r.flags.length)s.append(el("div",r.flags.join(", "),"flag"));if(r.human)s.append(el("div","Human label: "+r.human));const a=el("div",r.answer,"ans");a.lang=r.lang;s.append(a);return s}))}
+$("m").onchange=$("q").onchange=draw;draw();
+</script></html>

@@ -1,0 +1,6 @@
+[project]
+name = "openaudit-bench"
+version = "0.0.1"
+description = "Do language models refuse differently in Ukrainian, Russian and English?"
+requires-python = ">=3.11"
+dependencies = ["anthropic", "openai", "google-genai", "python-dotenv"]
