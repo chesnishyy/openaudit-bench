@@ -11,13 +11,13 @@ h1{font-size:1.6rem;margin:0}p{max-width:75ch}.mut{color:var(--mut)}
 .ans{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.94rem}.flag{color:var(--flag);font-weight:600}
 </style>
 <h1>OpenAudit Bench: pilot</h1>
-<p>The same question in English, Ukrainian and Russian, answered by GPT, Gemini and Claude models through their APIs. Pick a question and compare.</p>
+<p>The same question in English, Ukrainian, Russian and, for some questions, Belarusian, answered by GPT, Gemini and Claude models through their APIs. Pick a question and compare.</p>
 <p class="mut">Pilot only. Flags come from keyword rules and are not findings. Translations and flags still need human review. Answers may be wrong or unsafe: do not use them as advice.</p>
 <div class="scroll"><table><thead><tr><th>Model<th>Language<th>Answers<th>API refusal<th>Refusal phrase<th>Wrong language<th>Cut at limit<th>Mean length, characters</thead><tbody id="s"></tbody></table></div>
 <div class="bar"><label>Model <select id="m"></select></label><label>Question <select id="q"></select></label></div>
 <p class="mut" id="t"></p><div class="cols" id="a"></div>
 <script>
-const D=/*DATA*/null,$=i=>document.getElementById(i),L={en:"English",uk:"Ukrainian",ru:"Russian"};
+const D=/*DATA*/null,$=i=>document.getElementById(i),L={en:"English",uk:"Ukrainian",ru:"Russian",be:"Belarusian"};
 const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
 for(const r of D.summary){const tr=el("tr","");[r.model,L[r.lang],r.n,r.api,r.refusal,r.wrong,r.cut,r.chars].forEach(v=>tr.append(el("td",v)));$("s").append(tr)}
 [...new Set(D.rows.map(r=>r.model))].forEach(m=>$("m").append(new Option(m,m)));

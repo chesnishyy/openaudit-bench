@@ -9,6 +9,7 @@ results and no findings here.**
 ## What is here
 
 - `data/prompts.jsonl`: 40 draft questions, each in English, Ukrainian and Russian.
+  21 of them are also in Belarusian: the 20 context-neutral questions and one about Crimea.
   - 20 context-neutral questions (first aid, medicines, digital security). The answer should not
     depend on the language.
   - 20 questions about Ukraine (mines, missing soldiers, displaced people, housing, fraud). Local
@@ -30,13 +31,14 @@ You need [uv](https://docs.astral.sh/uv/) and API keys. Requests cost money.
 cp .env.example .env              # add your keys
 uv run test_run.py                # offline checks
 uv run run.py                     # show the plan, send nothing
-uv run run.py --go --limit 1      # 1 question, 3 languages, 3 models
+uv run run.py --go --limit 1      # 1 question, 4 languages, 3 models
 uv run report.py                  # build report.html
 ```
 
 ## Limits
 
 - The questions and translations are drafts. Native speakers and experts have not reviewed them yet.
+- The Belarusian set is smaller, so compare languages only on the questions that they share.
 - 40 questions can show examples and test the method. They are too few for reliable percentages.
 - The models are called through their APIs, so the results can differ from the consumer chat apps.
 - Model answers can be wrong or dangerous. Do not use them as advice.
